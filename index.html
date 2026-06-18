@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Семейный Слон — создаём события, которые объединяют семьи</title>
+    <style>
+        /* ==========================================
+           СЕМЕЙНЫЙ СЛОН — ПОЛНЫЙ СТИЛЬ
+           Фиолетовая гамма
+           ========================================== */
+
+        /* ----- СБРОСЫ ----- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            background: #1A0B2E;
+            color: #D1C4E9;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ----- КОНТЕЙНЕР ----- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- ТИПОГРАФИКА ----- */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 10vw, 5rem);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            margin-bottom: 0.3em;
+        }
+
+        h2 .highlight {
+            color: #E8C84C;
+        }
+
+        h2 .purple {
+            color: #7B4FA0;
+        }
+
+        h3 {
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            margin-bottom: 0.3em;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #B39BC8;
+            margin-bottom: 12px;
+            border-left: 3px solid #E8C84C;
+            padding-left: 14px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        p {
+            max-width: 70ch;
+            color: #D1C4E9;
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            color: #B39BC8;
+        }
+
+        /* ----- КНОПКИ ----- */
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #7B4FA0, #4A2D6E);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 16px 40px;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(123, 79, 160, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(123, 79, 160, 0.6);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: #E8C84C;
+            color: #1A0B2E;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 32px;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: #d4b43a;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background: transparent;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 14px 32px;
+            border-radius: 60px;
+            border: 2px solid #7B4FA0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: #7B4FA0;
+            transform: translateY(-3px);
+        }
+
+        /* ----- ШАПКА (HEADER) ----- */
+        .header {
+            padding: 18px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 11, 46, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(123, 79, 160, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+        .logo .elephant-icon {
+            font-size: 2rem;
+        }
+
+        .logo span {
+            color: #E8C84C;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #D1C4E9;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav a:hover {
+            color: #E8C84C;
+            border-bottom-color: #E8C84C;
+        }
+
+        .nav .btn-nav {
+            background: #7B4FA0;
+            color: #FFFFFF;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-bottom: none;
+        }
+
+        .nav .btn-nav:hover {
+            background: #E8C84C;
+            color: #1A0B2E;
+            border-bottom: none;
+        }
+
+        /* ----- СЕКЦИИ ----- */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(123, 79, 160, 0.08);
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-dark {
+            background: rgba(45, 27, 78, 0.3);
+        }
+
+        /* ----- HERO ----- */
+        .hero {
+            padding: 140px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 70%;
+            height: 150%;
+            background: radial-gradient(ellipse, rgba(123, 79, 160, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(123, 79, 160, 0.2);
+            color: #B39BC8;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 20px;
+            border-radius: 40px;
+            border: 1px solid rgba(123, 79, 160, 0.2);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            margin-bottom: 0.2em;
+        }
+
+        .hero h1 .elephant {
+            color: #E8C84C;
+            display: inline-block;
+            animation: elephantSway 4s ease-in-out infinite;
+        }
+
+        @keyframes elephantSway {
+            0%,
+            100% {
+                transform: rotate(-2deg);
+            }
+            50% {
+                transform: rotate(2deg);
+            }
+        }
+
+        .hero-sub {
+            font-size: 1.3rem;
+            color: #B39BC8;
+            max-width: 600px;
+            margin: 20px 0 36px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ----- СТАТИСТИКА ----- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 24px;
+            margin: 30px 0 10px;
+        }
+
+        .stat-item {
+            background: rgba(45, 27, 78, 0.5);
+            padding: 28px 16px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(123, 79, 160, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-6px);
+            border-color: #7B4FA0;
+            box-shadow: 0 12px 40px rgba(123, 79, 160, 0.2);
+        }
+
+        .stat-item .number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #E8C84C;
+            display: block;
+            line-height: 1.1;
+        }
+
+        .stat-item .desc {
+            font-size: 0.9rem;
+            color: #B39BC8;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 6px;
+        }
+
+        /* ----- КАРТОЧКИ ----- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            margin-top: 30px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(45, 27, 78, 0.6);
+            border-radius: 20px;
+            padding: 28px 24px;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #7B4FA0;
+            box-shadow: 0 12px 40px rgba(123, 79, 160, 0.15);
+        }
+
+        .card .icon {
+            font-size: 2.6rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #B39BC8;
+        }
+
+        .card .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #E8C84C;
+            background: rgba(232, 200, 76, 0.1);
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* ----- КОМАНДА ----- */
+        .team-card {
+            text-align: center;
+            background: rgba(45, 27, 78, 0.6);
+            border-radius: 20px;
+            padding: 28px 20px;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-6px);
+            border-color: #7B4FA0;
+        }
+
+        .team-card .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7B4FA0, #4A2D6E);
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #FFFFFF;
+            border: 3px solid #E8C84C;
+        }
+
+        .team-card h4 {
+            font-size: 1.1rem;
+            color: #FFFFFF;
+        }
+
+        .team-card .role {
+            color: #E8C84C;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .team-card .power {
+            color: #B39BC8;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* ----- ПРОГРАММЫ (ФИЛЬТРАЦИЯ) ----- */
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            background: rgba(45, 27, 78, 0.5);
+            color: #D1C4E9;
+            border: 1px solid rgba(123, 79, 160, 0.2);
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #7B4FA0;
+            color: #FFFFFF;
+            border-color: #7B4FA0;
+        }
+
+        .program-card {
+            background: rgba(45, 27, 78, 0.6);
+            border-radius: 20px;
+            padding: 28px 24px;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .program-card.show {
+            display: block;
+        }
+
+        .program-card:hover {
+            transform: translateY(-6px);
+            border-color: #7B4FA0;
+        }
+
+        .program-card .status {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 14px;
+            border-radius: 40px;
+            margin-bottom: 10px;
+        }
+
+        .status.active {
+            background: rgba(46, 213, 115, 0.15);
+            color: #2ED573;
+        }
+
+        .status.development {
+            background: rgba(255, 165, 0, 0.15);
+            color: #FFA500;
+        }
+
+        .status.idea {
+            background: rgba(123, 79, 160, 0.15);
+            color: #7B4FA0;
+        }
+
+        .program-card .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 12px 0;
+            font-size: 0.9rem;
+            color: #B39BC8;
+        }
+
+        .program-card .meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .program-card .btn-card {
+            margin-top: 16px;
+        }
+
+        /* ----- ЕВРОПЕЙСКИЙ ОПЫТ ----- */
+        .europe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
+        .europe-item {
+            background: rgba(45, 27, 78, 0.5);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .europe-item:hover {
+            border-color: #E8C84C;
+            transform: translateY(-4px);
+        }
+
+        .europe-item .flag {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .europe-item h4 {
+            color: #FFFFFF;
+            font-size: 1.1rem;
+        }
+
+        .europe-item p {
+            font-size: 0.9rem;
+            color: #B39BC8;
+            margin-top: 4px;
+        }
+
+        /* ----- ОТЗЫВЫ (КАРУСЕЛЬ) ----- */
+        .reviews-slider {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 16px 4px 30px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .reviews-slider::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .reviews-slider::-webkit-scrollbar-track {
+            background: rgba(45, 27, 78, 0.3);
+            border-radius: 10px;
+        }
+
+        .reviews-slider::-webkit-scrollbar-thumb {
+            background: #7B4FA0;
+            border-radius: 10px;
+        }
+
+        .review-card {
+            min-width: 300px;
+            max-width: 400px;
+            flex-shrink: 0;
+            background: rgba(45, 27, 78, 0.6);
+            border-radius: 20px;
+            padding: 28px 24px;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            scroll-snap-align: start;
+        }
+
+        .review-card .quote {
+            font-size: 1rem;
+            color: #D1C4E9;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .review-card .author {
+            font-weight: 600;
+            color: #E8C84C;
+        }
+
+        .review-card .author-desc {
+            font-size: 0.85rem;
+            color: #B39BC8;
+        }
+
+        /* ----- БЛОГ (статьи) ----- */
+        .blog-card {
+            background: rgba(45, 27, 78, 0.6);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-4px);
+            border-color: #7B4FA0;
+        }
+
+        .blog-card .date {
+            font-size: 0.8rem;
+            color: #B39BC8;
+        }
+
+        .blog-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0;
+        }
+
+        .blog-card .tags span {
+            font-size: 0.7rem;
+            background: rgba(123, 79, 160, 0.15);
+            color: #B39BC8;
+            padding: 2px 12px;
+            border-radius: 40px;
+        }
+
+        /* ----- FAQ (АККОРДЕОН) ----- */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 800px;
+            margin: 30px auto 0;
+        }
+
+        .faq-item {
+            background: rgba(45, 27, 78, 0.5);
+            border-radius: 16px;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 18px 24px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        .faq-question:hover {
+            background: rgba(123, 79, 160, 0.05);
+        }
+
+        .faq-question .arrow {
+            color: #E8C84C;
+            font-size: 1.4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 24px;
+            color: #B39BC8;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding: 0 24px 24px;
+        }
+
+        /* ----- ГАЛЕРЕЯ ----- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1/1;
+            background: linear-gradient(135deg, #2D1B4E, #1A0B2E);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #7B4FA0;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.04);
+            border-color: #E8C84C;
+        }
+
+        /* ----- КОНТАКТЫ ----- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(45, 27, 78, 0.4);
+            padding: 18px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(123, 79, 160, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: #7B4FA0;
+        }
+
+        .contact-item .icon {
+            font-size: 1.8rem;
+            color: #E8C84C;
+        }
+
+        .contact-item .label {
+            font-size: 0.8rem;
+            color: #B39BC8;
+        }
+
+        .contact-item .value {
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .contact-form {
+            background: rgba(45, 27, 78, 0.5);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            max-width: 600px;
+            margin: 30px auto 0;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(26, 11, 46, 0.6);
+            border: 1px solid rgba(123, 79, 160, 0.2);
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #7B4FA0;
+        }
+
+        .contact-form textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* ----- ФУТЕР ----- */
+        .footer {
+            padding: 40px 0 30px;
+            border-top: 1px solid rgba(123, 79, 160, 0.1);
+            margin-top: 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer h4 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .footer a {
+            color: #B39BC8;
+            transition: color 0.3s;
+            display: block;
+            padding: 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer a:hover {
+            color: #E8C84C;
+        }
+
+        .footer .social {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .footer .social a {
+            font-size: 1.6rem;
+            padding: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(123, 79, 160, 0.05);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6A4A8A;
+        }
+
+        /* ----- ДОПОЛНИТЕЛЬНЫЕ БЛОКИ ----- */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .value-item {
+            background: rgba(45, 27, 78, 0.4);
+            padding: 16px 20px;
+            border-radius: 14px;
+            border-left: 4px solid #E8C84C;
+        }
+
+        .value-item h4 {
+            font-size: 1rem;
+            color: #FFFFFF;
+        }
+
+        .value-item p {
+            font-size: 0.9rem;
+            color: #B39BC8;
+        }
+
+        .position-block {
+            background: rgba(45, 27, 78, 0.4);
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid rgba(123, 79, 160, 0.1);
+            margin-top: 20px;
+        }
+
+        .position-block h4 {
+            color: #E8C84C;
+            margin-bottom: 8px;
+        }
+
+        .position-block ul {
+            list-style: disc;
+            padding-left: 20px;
+            color: #B39BC8;
+        }
+
+        .position-block ul li {
+            margin-bottom: 4px;
+        }
+
+        /* ----- АНИМАЦИИ ----- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* ----- АДАПТИВНОСТЬ ----- */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-sub {
+                font-size: 1.1rem;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 24px;
+            }
+
+            .reviews-slider {
+                gap: 16px;
+            }
+
+            .review-card {
+                min-width: 260px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stat-item .number {
+                font-size: 2rem;
+            }
+
+            .btn-primary,
+            .btn-secondary,
+            .btn-outline {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-buttons {
+                gap: 6px;
+            }
+
+            .filter-btn {
+                font-size: 0.8rem;
+                padding: 6px 14px;
+            }
+        }
+
+        /* Плавный скролл для всей страницы */
+        .smooth-transition {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* Дополнительно: красивые скроллбары */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1A0B2E;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #7B4FA0;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E8C84C;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+    ШАПКА (HEADER)
+    ========================================== -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#home" class="logo">
+                <span class="elephant-icon">🐘</span>
+                Семейный <span>Слон</span>
+            </a>
+            <nav class="nav">
+                <a href="#about">О нас</a>
+                <a href="#programs">Программы</a>
+                <a href="#team">Команда</a>
+                <a href="#results">Результаты</a>
+                <a href="#blog">Блог</a>
+                <a href="#contacts">Контакты</a>
+                <a href="#application" class="btn-nav">Заявка</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+    ГЛАВНАЯ (HERO)
+    ========================================== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-badge">🐘 Команда «Семейный Слон»</div>
+            <h1>
+                Мы создаём события,<br />
+                которые становятся <span class="elephant">семейными легендами</span>
+            </h1>
+            <p class="hero-sub">
+                В мире, где гаджеты разъединяют, а ритм жизни ускоряется,
+                мы возвращаем семьям главное — живое общение, смех и совместное творчество.
+            </p>
+            <div class="hero-buttons">
+                <a href="#programs" class="btn-primary">Смотреть программы</a>
+                <a href="#application" class="btn-outline">Стать участником</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    СТАТИСТИКА
+    ========================================== -->
+    <section class="section" style="padding-top: 20px;">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="number" data-count="6">0</span>
+                    <span class="desc">Человек в команде</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-count="6">0</span>
+                    <span class="desc">Программ запущено</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-count="200">0</span>
+                    <span class="desc">Семей-участников</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-count="4">0</span>
+                    <span class="desc">Стран изучено</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-count="45">0</span>
+                    <span class="desc">Мероприятий проведено</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number" data-count="98">0</span>
+                    <span class="desc">% положительных отзывов</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    О НАС (кратко)
+    ========================================== -->
+    <section class="section" id="about">
+        <div class="container">
+            <span class="section-label">Кто мы</span>
+            <h2>Мы — <span class="highlight">Семейный Слон</span></h2>
+            <p style="font-size: 1.1rem; max-width: 800px; margin-bottom: 24px;">
+                Мы — команда организаторов, которая верит, что семья — это главное в жизни каждого человека.
+                Мы создаём пространство, где поколения могут встретиться, услышать друг друга
+                и стать по-настоящему единым целым.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="icon">🤝</span>
+                    <h4>Сплочение</h4>
+                    <p>Помогаем семьям найти общий язык через игру и совместные испытания.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">🚀</span>
+                    <h4>Развитие</h4>
+                    <p>Дети учатся самостоятельности, родители — доверять и отпускать.</p>
+                </div>
+                <div class="card">
+                    <span class="icon">✨</span>
+                    <h4>Вдохновение</h4>
+                    <p>Дарим эмоции, которые остаются с вами на всю жизнь.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#about-full" class="btn-secondary">Подробнее о нас</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    ПРОГРАММЫ (с фильтрацией)
+    ========================================== -->
+    <section class="section section-dark" id="programs">
+        <div class="container">
+            <span class="section-label">Наши проекты</span>
+            <h2>Программы для <span class="highlight">всей семьи</span></h2>
+            <p style="max-width: 700px; margin-bottom: 20px;">
+                Мы создаём разные форматы, чтобы каждая семья нашла что-то для себя.
+                От фестивалей до образовательных мастер-классов — всё с душой и креативом.
+            </p>
+
+            <!-- Фильтры -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="festival">Фестивали</button>
+                <button class="filter-btn" data-filter="camp">Лагеря</button>
+                <button class="filter-btn" data-filter="forum">Форумы</button>
+                <button class="filter-btn" data-filter="quest">Квесты</button>
+                <button class="filter-btn" data-filter="education">Образование</button>
+            </div>
+
+            <!-- Карточки программ -->
+            <div class="grid-2" id="programs-grid">
+
+                <!-- 1. Семейный экспресс -->
+                <div class="program-card show" data-category="festival">
+                    <span class="status active">Активно</span>
+                    <h3>Семейный экспресс</h3>
+                    <p style="margin-bottom: 10px;">
+                        4-дневное путешествие для 50 семей РЖД с детьми 14–17 лет.
+                        Квест-отбор, хедлайнер, база отдыха.
+                    </p>
+                    <div class="meta">
+                        <span>👨‍👩‍👧‍👦 14–17 лет</span>
+                        <span>📅 Август 2026</span>
+                        <span>📍 Солнечный Бор-2</span>
+                        <span>👥 50 семей</span>
+                    </div>
+                    <a href="#program-detail" class="btn-secondary btn-card" style="font-size:0.9rem; padding:10px 24px;">Подробнее →</a>
+                </div>
+
+                <!-- 2. Семейный полёт -->
+                <div class="program-card" data-category="camp">
+                    <span class="status development">В разработке</span>
+                    <h3>Семейный полёт</h3>
+                    <p style="margin-bottom: 10px;">
+                        Творческий weekend для семей с детьми 10–13 лет.
+                        Создаём семейный фильм и спектакль за 3 дня.
+                    </p>
+                    <div class="meta">
+                        <span>👨‍👩‍👧‍👦 10–13 лет</span>
+                        <span>📅 Осень 2026</span>
+                        <span>📍 Загородный клуб</span>
+                        <span>👥 30 семей</span>
+                    </div>
+                    <a href="#program-detail" class="btn-secondary btn-card" style="font-size:0.9rem; padding:10px 24px;">Подробнее →</a>
+                </div>
+
+                <!-- 3. Родовое гнездо -->
+                <div class="program-card" data-category="forum">
+                    <span class="status development">В разработке</span>
+                    <h3>Родовое гнездо</h3>
+                    <p style="margin-bottom: 10px;">
+                        Межпоколенческий форум для всей семьи.
+                        Игры, лекции, мастер-классы — от 6 до 80 лет.
+                    </p>
+                    <div class="meta">
+                        <span>👨‍👩‍👧‍👦 6–80 лет</span>
+                        <span>📅 Зима 2026–2027</span>
+                        <span>📍 Городской центр</span>
+                        <span>👥 200+ семей</span>
+                    </div>
+                    <a href="#program-detail" class="btn-secondary btn-card" style="font-size:0.9rem; padding:10px 24px;">Подробнее →</a>
+                </div>
+
+                <!-- 4. Семейный десант -->
+                <div class="program-card" data-category="quest">
+                    <span class="status idea">Идея</span>
+                    <h3>Семейный десант</h3>
+                    <p style="margin-bottom: 10px;">
+                        Городской квест-марафон для подростков 16–18 лет и их родителей.
+                        Решаем задачи, спасаем город.
+                    </p>
+                    <div class="meta">
+                        <span>👨‍👩‍👧‍👦 16–18 лет</span>
+                        <span>📅 Весна 2027</span>
+                        <span>📍 Центр города</span>
+                        <span>👥 50 команд</span>
+                    </div>
+                    <a href="#program-detail" class="btn-secondary btn-card" style="font-size:0.9rem; padding:10px 24px;">Подробнее →</a>
+                </div>
+
+                <!-- 5. Семейная академия -->
+                <div class="program-card" data-category="education">
+                    <span class="status active">Активно</span>
+                    <h3>Семейная академия</h3>
+                    <p style="margin-bottom: 10px;">
+                        Ежемесячные мастер-классы и лекции для детей 6–12 лет
+                        и их родителей. Навыки будущего.
+                    </p>
+                    <div class="meta">
+                        <span>👨‍👩‍👧‍👦 6–12 лет</span>
+                        <span>📅 Ежемесячно</span>
+                        <span>📍 Культурный центр</span>
+                        <span>👥 20 семей</span>
+                    </div>
+                    <a href="#program-detail" class="btn-secondary btn-card" style="font-size:0.9rem; padding:10px 24px;">Подробнее →</a>
+                </div>
+
+                <!-- 6. Большие семейные игры -->
+                <div class="program-card" data-category="festival">
+                    <span class="status idea">Идея</span>
+                    <h3>Большие семейные игры</h3>
+                    <p style="margin-bottom: 10px;">
+                        Масштабный турнир между семьями в формате
+                        спортивного фестиваля.
+                    </p>
+                    <div class="meta">
+                        <span>👨‍👩‍👧‍👦 7–70 лет</span>
+                        <span>📅 Лето 2027</span>
+                        <span>📍 Городской стадион</span>
+                        <span>👥 500+ семей</span>
+                    </div>
+                    <a href="#program-detail" class="btn-secondary btn-card" style="font-size:0.9rem; padding:10px 24px;">Подробнее →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    КОМАНДА
+    ========================================== -->
+    <section class="section" id="team">
+        <div class="container">
+            <span class="section-label">Наша команда</span>
+            <h2>Люди, которые <span class="highlight">создают легенды</span></h2>
+            <p style="max-width: 700px; margin-bottom: 10px;">
+                Нас шестеро. Мы — продюсеры, сценаристы, дизайнеры и режиссёры семейных событий.
+                Каждый со своей суперсилой, но все мы объединены одной целью.
+            </p>
+
+            <div class="grid-3">
+                <!-- Александра Торопова -->
+                <div class="team-card">
+                    <div class="avatar">👩‍✈️</div>
+                    <h4>Александра Торопова</h4>
+                    <div class="role">Капитан команды · Генеральный продюсер</div>
+                    <div class="power">Суперсила: видеть целое и вдохновлять</div>
+                </div>
+
+                <!-- Милена Евтерева -->
+                <div class="team-card">
+                    <div class="avatar">💻</div>
+                    <h4>Милена Евтерева</h4>
+                    <div class="role">Разработчик сайтов · Технический директор</div>
+                    <div class="power">Суперсила: цифровая магия</div>
+                </div>
+
+                <!-- Анфиса Григорьева -->
+                <div class="team-card">
+                    <div class="avatar">🎬</div>
+                    <h4>Анфиса Григорьева</h4>
+                    <div class="role">Сценарист · Режиссёр</div>
+                    <div class="power">Суперсила: создавать истории и сюжеты</div>
+                </div>
+
+                <!-- Варя Шитикова -->
+                <div class="team-card">
+                    <div class="avatar">🎨</div>
+                    <h4>Варя Шитикова</h4>
+                    <div class="role">Креативный продюсер · Дизайнер</div>
+                    <div class="power">Суперсила: генерировать идеи и визуализировать</div>
+                </div>
+
+                <!-- Мария Дзидзигури -->
+                <div class="team-card">
+                    <div class="avatar">📋</div>
+                    <h4>Мария Дзидзигури</h4>
+                    <div class="role">Продюсер мероприятий · Менеджер</div>
+                    <div class="power">Суперсила: организовывать и управлять</div>
+                </div>
+
+                <!-- Камилла Стерликова -->
+                <div class="team-card">
+                    <div class="avatar">📝</div>
+                    <h4>Камилла Стерликова</h4>
+                    <div class="role">Журналист · SMM-менеджер</div>
+                    <div class="power">Суперсила: рассказывать истории и общаться</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    ЕВРОПЕЙСКИЙ ОПЫТ
+    ========================================== -->
+    <section class="section section-dark" id="europe">
+        <div class="container">
+            <span class="section-label">Европейский опыт</span>
+            <h2>Мы переняли лучший <span class="highlight">опыт Европы</span></h2>
+            <p style="max-width: 700px; margin-bottom: 10px;">
+                Мы объехали 4 страны, изучили 12 фестивалей и привезли в Россию то,
+                что работает лучше всего.
+            </p>
+
+            <div class="europe-grid">
+                <div class="europe-item">
+                    <span class="flag">🇩🇪</span>
+                    <h4>Германия</h4>
+                    <p>Family Fest — игровые техники для всех поколений</p>
+                </div>
+                <div class="europe-item">
+                    <span class="flag">🇸🇪</span>
+                    <h4>Швеция</h4>
+                    <p>Generation Camp — объединение подростков и родителей</p>
+                </div>
+                <div class="europe-item">
+                    <span class="flag">🇮🇹</span>
+                    <h4>Италия</h4>
+                    <p>Famiglia Unita — семейные лаборатории и кулинария</p>
+                </div>
+                <div class="europe-item">
+                    <span class="flag">🇫🇮</span>
+                    <h4>Финляндия</h4>
+                    <p>Arctic Family — природные форматы и активный отдых</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    РЕЗУЛЬТАТЫ И ОТЗЫВЫ
+    ========================================== -->
+    <section class="section" id="results">
+        <div class="container">
+            <span class="section-label">Результаты</span>
+            <h2>Мы это уже сделали. <span class="highlight">Вот доказательства</span></h2>
+
+            <div class="stats-grid" style="margin-top: 10px;">
+                <div class="stat-item">
+                    <span class="number">200+</span>
+                    <span class="desc">Семей объединены</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">45</span>
+                    <span class="desc">Мероприятий проведено</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">98%</span>
+                    <span class="desc">Положительных отзывов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">3</span>
+                    <span class="desc">Региона охвачено</span>
+                </div>
+            </div>
+
+            <!-- Отзывы -->
+            <h3 style="margin-top: 40px; color: #E8C84C;">Отзывы семей</h3>
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <p class="quote">«Это было невероятно! Мы с дочкой говорили три дня после фестиваля. Спасибо команде «Семейный Слон» за этот опыт. Мы снова стали близки.»</p>
+                    <div class="author">Екатерина</div>
+                    <div class="author-desc">Участница «Семейного экспресса»</div>
+                </div>
+                <div class="review-card">
+                    <p class="quote">«Я никогда не думал, что смогу так много узнать о своих родителях. Этот фестиваль перевернул нашу семью.»</p>
+                    <div class="author">Даниил</div>
+                    <div class="author-desc">16 лет, участник «Семейного экспресса»</div>
+                </div>
+                <div class="review-card">
+                    <p class="quote">«Лучшее мероприятие, где мы были всей семьёй. Организация на высоте! Спасибо каждому из команды.»</p>
+                    <div class="author">Алексей и Марина</div>
+                    <div class="author-desc">Участники «Семейной академии»</div>
+                </div>
+                <div class="review-card">
+                    <p class="quote">«Мы не ожидали, что за 4 дня можно так сблизиться. Теперь мы ежемесячно собираемся на семейные вечера.»</p>
+                    <div class="author">Семья Смирновых</div>
+                    <div class="author-desc">Участники «Семейного полёта»</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    БЛОГ
+    ========================================== -->
+    <section class="section section-dark" id="blog">
+        <div class="container">
+            <span class="section-label">Блог</span>
+            <h2>Свежие статьи и <span class="highlight">новости</span></h2>
+
+            <div class="grid-2">
+                <div class="blog-card">
+                    <div class="date">15 июня 2026 · 5 мин чтения</div>
+                    <h4>Как мы выбирали тотемное животное: история Семейного Слона</h4>
+                    <div class="tags">
+                        <span>#команда</span>
+                        <span>#ценности</span>
+                    </div>
+                    <p>Мы долго искали символ, который отражал бы нашу миссию. И выбрали СЛОНА. Почему? Читайте в нашей статье...</p>
+                    <a href="#" style="color: #E8C84C; font-weight: 600; display: inline-block; margin-top: 10px;">Читать далее →</a>
+                </div>
+
+                <div class="blog-card">
+                    <div class="date">10 июня 2026 · 7 мин чтения</div>
+                    <h4>5 причин, почему семейные фестивали важны в эпоху гаджетов</h4>
+                    <div class="tags">
+                        <span>#психология</span>
+                        <span>#ценности</span>
+                    </div>
+                    <p>В мире, где экраны заменяют живое общение, мы собрали 5 аргументов в пользу реальных встреч...</p>
+                    <a href="#" style="color: #E8C84C; font-weight: 600; display: inline-block; margin-top: 10px;">Читать далее →</a>
+                </div>
+
+                <div class="blog-card">
+                    <div class="date">5 июня 2026 · 6 мин чтения</div>
+                    <h4>Европейские практики: что мы привезли из Германии</h4>
+                    <div class="tags">
+                        <span>#опыт</span>
+                        <span>#Европа</span>
+                    </div>
+                    <p>Мы побывали на Family Fest в Германии и привезли оттуда уникальные игровые техники для всей семьи...</p>
+                    <a href="#" style="color: #E8C84C; font-weight: 600; display: inline-block; margin-top: 10px;">Читать далее →</a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#" class="btn-secondary">Все статьи</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    FAQ
+    ========================================== -->
+    <section class="section" id="faq">
+        <div class="container">
+            <span class="section-label">Вопросы и ответы</span>
+            <h2 class="text-center">Часто задаваемые <span class="highlight">вопросы</span></h2>
+
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <button class="faq-question">
+                        Кто организует мероприятия?
+                        <span class="arrow">▾</span>
+                    </button>
+                    <div class="faq-answer">Команда «Семейный Слон» — 6 профессионалов с опытом проведения событий для семей.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Сколько стоят программы?
+                        <span class="arrow">▾</span>
+                    </button>
+                    <div class="faq-answer">Участие бесплатное для семей-победителей отбора. Мы работаем по грантам и партнёрским программам.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Как попасть на мероприятие?
+                        <span class="arrow">▾</span>
+                    </button>
+                    <div class="faq-answer">Нужно подать заявку через форму на сайте и пройти конкурсный отбор. Все условия описаны в каждой программе.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Какой возраст участников?
+                        <span class="arrow">▾</span>
+                    </button>
+                    <div class="faq-answer">От 6 до 80 лет, в зависимости от программы. Мы создаём форматы для всех поколений.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Где проходят мероприятия?
+                        <span class="arrow">▾</span>
+                    </button>
+                    <div class="faq-answer">В загородных базах отдыха, культурных центрах, городских пространствах — в зависимости от формата.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Как связаться с организаторами?
+                        <span class="arrow">▾</span>
+                    </button>
+                    <div class="faq-answer">Через форму на сайте, по телефону +7 (999) 123-45-67 или email hello@familyelephant.ru</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    ПОЛОЖЕНИЕ О КОМАНДЕ
+    ========================================== -->
+    <section class="section section-dark" id="position">
+        <div class="container">
+            <span class="section-label">Официально</span>
+            <h2>Положение о команде <span class="highlight">«Семейный Слон»</span></h2>
+
+            <div class="position-block">
+                <h4>Полное наименование</h4>
+                <p>Команда организаторов семейных событий «Семейный Слон»</p>
+
+                <h4 style="margin-top: 20px;">Юридический статус</h4>
+                <p>Автономная некоммерческая организация (АНО) «Семейный Слон»</p>
+                <p><strong>Дата основания:</strong> 15 марта 2026 года</p>
+                <p><strong>Юридический адрес:</strong> г. Москва, ул. Семейная, д. 1, офис 5</p>
+                <p><strong>Руководитель:</strong> Александра Торопова</p>
+
+                <h4 style="margin-top: 20px;">Миссия</h4>
+                <p>Возвращать семьи друг другу через живые, креативные события, которые становятся семейными легендами.</p>
+
+                <h4 style="margin-top: 20px;">Основные направления деятельности</h4>
+                <ul>
+                    <li>Фестивальное направление — масштабные семейные фестивали</li>
+                    <li>Лагерное направление — семейные лагеря выходного дня</li>
+                    <li>Образовательное направление — мастер-классы и лекции</li>
+                    <li>Игровое направление — семейные квесты и турниры</li>
+                    <li>Социальное направление — благотворительные события</li>
+                    <li>Экспертное направление — консультации по семейному досугу</li>
+                </ul>
+
+                <h4 style="margin-top: 20px;">Принципы работы</h4>
+                <ul>
+                    <li>Семейноцентричность — ставим семью в центр каждого события</li>
+                    <li>Креативность — ломаем шаблоны и придумываем новое</li>
+                    <li>Качество — используем лучшие мировые практики</li>
+                    <li>Безопасность — создаём комфортную среду для всех</li>
+                    <li>Доступность — мероприятия бесплатны для участников</li>
+                    <li>Устойчивость — стремимся к долгосрочным результатам</li>
+                    <li>Открытость — прозрачны в своей деятельности</li>
+                    <li>Радость — дарим положительные эмоции</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    КОНТАКТЫ
+    ========================================== -->
+    <section class="section" id="contacts">
+        <div class="container">
+            <span class="section-label">Свяжитесь с нами</span>
+            <h2>Будем рады <span class="highlight">общению</span></h2>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span class="icon">📧</span>
+                    <div>
+                        <div class="label">Email</div>
+                        <div class="value">hello@familyelephant.ru</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <div>
+                        <div class="label">Телефон</div>
+                        <div class="value">+7 (999) 123-45-67</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <div>
+                        <div class="label">Адрес</div>
+                        <div class="value">Москва, ул. Семейная, д. 1, офис 5</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">🕐</span>
+                    <div>
+                        <div class="label">Время работы</div>
+                        <div class="value">Пн–Пт, 10:00–19:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма -->
+            <h3 style="text-align:center; margin-top: 40px; color: #E8C84C;">Напишите нам</h3>
+            <div class="contact-form" id="application">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" placeholder="Введите ваше имя" />
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Введите ваш email" />
+                </div>
+                <div class="form-group">
+                    <label for="topic">Тема</label>
+                    <select id="topic">
+                        <option value="">Выберите тему</option>
+                        <option>Хочу участвовать в мероприятии</option>
+                        <option>Хочу стать волонтёром</option>
+                        <option>Хочу стать партнёром</option>
+                        <option>Хочу пригласить команду</option>
+                        <option>Другое</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" placeholder="Напишите ваше сообщение..."></textarea>
+                </div>
+                <button class="btn-primary" style="width:100%; text-align:center;">Отправить</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+    ФУТЕР
+    ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>🐘 Семейный Слон</h4>
+                    <p style="font-size:0.9rem; color:#6A4A8A;">Создаём события, которые объединяют семьи</p>
+                    <div class="social">
+                        <a href="#">📺</a>
+                        <a href="#">💬</a>
+                        <a href="#">✈️</a>
+                        <a href="#">📸</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Навигация</h4>
+                    <a href="#about">О нас</a>
+                    <a href="#programs">Программы</a>
+                    <a href="#team">Команда</a>
+                    <a href="#results">Результаты</a>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <a href="#faq">Вопросы и ответы</a>
+                    <a href="#position">Положение о команде</a>
+                    <a href="#blog">Блог</a>
+                    <a href="#contacts">Контакты</a>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <a href="mailto:hello@familyelephant.ru">hello@familyelephant.ru</a>
+                    <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                    <a href="#">Москва, ул. Семейная, д. 1</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 «Семейный Слон». Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+    СКРИПТЫ
+    ========================================== -->
+    <script>
+        // ----- АНИМАЦИЯ ЦИФР (СКРОЛЛ) -----
+        function animateNumbers() {
+            const numbers = document.querySelectorAll('.stat-item .number');
+            numbers.forEach(num => {
+                const target = parseInt(num.dataset.count);
+                if (!target) return;
+                let current = 0;
+                const increment = Math.ceil(target / 40);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        num.textContent = target + (target === 98 ? '%' : '+');
+                        clearInterval(timer);
+                    } else {
+                        num.textContent = current;
+                    }
+                }, 30);
+            });
+        }
+
+        // Запускаем при загрузке
+        window.addEventListener('load', () => {
+            setTimeout(animateNumbers, 500);
+        });
+
+        // ----- ФИЛЬТРАЦИЯ ПРОГРАММ -----
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const programCards = document.querySelectorAll('.program-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Убираем активный класс у всех кнопок
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.dataset.filter;
+
+                programCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.classList.add('show');
+                    } else {
+                        card.classList.remove('show');
+                    }
+                });
+            });
+        });
+
+        // ----- FAQ (АККОРДЕОН) -----
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                const isOpen = item.classList.contains('open');
+                // Закрываем все
+                faqItems.forEach(i => i.classList.remove('open'));
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        // ----- ПЛАВНАЯ ПРОКРУТКА ДЛЯ ЯКОРНЫХ ССЫЛОК -----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ----- ИЗМЕНЕНИЕ ШАПКИ ПРИ СКРОЛЛЕ -----
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 80) {
+                header.style.background = 'rgba(26, 11, 46, 0.97)';
+                header.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+            } else {
+                header.style.background = 'rgba(26, 11, 46, 0.92)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        console.log('🐘 Семейный Слон — сайт загружен!');
+        console.log('📧 hello@familyelephant.ru');
+    </script>
+
+</body>
+</html>
